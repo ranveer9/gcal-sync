@@ -29,10 +29,15 @@ async def ensure_channel(http: httpx.AsyncClient, state_id: int) -> None:
     if not base_url:
         return  # polling only
 
+    address = f"{base_url}/webhooks/google"
+
     async with SessionLocal() as session:
         state = await session.get(CalendarSyncState, state_id)
+        if state is None:
+            return
         now = datetime.now(timezone.utc)
-        if state is None or (state.channel_expires_at and state.channel_expires_at - RENEW_BEFORE > now):
+        still_valid = state.channel_expires_at and state.channel_expires_at - RENEW_BEFORE > now
+        if still_valid and state.channel_address == address:
             return
 
         client = calendar_client(http, state.account_id)
@@ -45,16 +50,16 @@ async def ensure_channel(http: httpx.AsyncClient, state_id: int) -> None:
                 state.calendar_id,
                 channel_id,
                 token,
-                f"{base_url}/webhooks/google",
+                address,
                 int(CHANNEL_TTL.total_seconds()),
             )
         except GoogleAPIError as exc:
-            # usually the webhook url is not public https. polling works still. 
             log.error("could not open push channel: %s", exc)
             return
 
         state.channel_id = channel_id
         state.channel_token = token
+        state.channel_address = address
         state.channel_resource_id = resp["resourceId"]
         state.channel_expires_at = datetime.fromtimestamp(int(resp["expiration"]) / 1000, tz=timezone.utc)
         await session.commit()

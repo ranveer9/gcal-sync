@@ -25,4 +25,5 @@ class CalendarSyncState(TimestampMixin, Base):
     channel_id: Mapped[str | None] = mapped_column(String(64), unique=True)
     channel_resource_id: Mapped[str | None] = mapped_column(String(255))
     channel_token: Mapped[str | None] = mapped_column(String(128))
+    channel_address: Mapped[str | None] = mapped_column(Text)
     channel_expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
