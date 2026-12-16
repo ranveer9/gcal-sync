@@ -1,0 +1,14 @@
+fastapi==0.168.1
+uvicorn[standard]==0.54.0
+sqlalchemy[asyncio]==2.1.10
+asyncpg==0.32.0
+alembic==1.20.1
+pydantic==2.13.5
+pydantic-settings==2.16.4
+httpx==0.29.0
+cryptography==50.0.1
+
+# tests
+pytest==9.1.1
+pytest-asyncio==1.5.0
+respx==0.23.1
