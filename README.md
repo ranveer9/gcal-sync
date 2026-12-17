@@ -7,7 +7,7 @@ A FastAPI service that keeps a PostgreSQL database and a Google Calendar in sync
 
 Built with Python 3.12, FastAPI, SQLAlchemy 2 (async, asyncpg), Alembic, Pydantic v2, httpx and the Google Calendar API v3 with OAuth 2.0.
 
-Demo video: <add link here>
+Demo video: https://youtu.be/HJig3Aj1VbA
 
 ---
 
